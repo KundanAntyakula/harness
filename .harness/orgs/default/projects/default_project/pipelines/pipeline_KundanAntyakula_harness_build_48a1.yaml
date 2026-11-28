@@ -1,0 +1,30 @@
+pipeline:
+  id: pipeline_KundanAntyakula_harness_build_48a1
+  name: pipeline_KundanAntyakula_harness_build_48a1
+  stages:
+    - name: Verify Repository
+      id: verify_repository
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Verify Structure
+          id: verify_structure
+          run:
+            shell: bash
+            script: |-
+              echo "Repository contents:"
+              ls -la
+              echo ""
+              echo "Verifying README.md exists..."
+              test -f README.md && echo "README.md found" || exit 1
+              echo ""
+              echo "README.md contents:"
+              cat README.md
+  tags:
+    onboarding: "true"
